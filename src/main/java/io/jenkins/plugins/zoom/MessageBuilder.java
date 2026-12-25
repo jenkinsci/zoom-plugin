@@ -133,7 +133,7 @@ public class MessageBuilder {
     private void appendCause() {
         CauseAction causeAction = run.getAction(CauseAction.class);
         if (causeAction != null) {
-            report.setCause(this.escape(causeAction.getCauses().get(0).getShortDescription()));
+            report.setCause(this.escape(causeAction.getCauses().getFirst().getShortDescription()));
         }
     }
 

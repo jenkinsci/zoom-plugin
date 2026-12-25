@@ -82,28 +82,18 @@ public class ZoomNotifier extends Notifier {
             return false;
         }
         ResultTrend trend = ResultTrend.getResultTrend(run);
-        switch (trend) {
-            case ABORTED:
-                return this.isNotifyAborted();
-            case NOT_BUILT:
-                return this.isNotifyNotBuilt();
-            case FAILURE:
-                return this.isNotifyFailure();
-            case STILL_FAILING:
-                return this.isNotifyRepeatedFailure();
-            case NOW_UNSTABLE:
-                return this.isNotifyUnstable();
-            case STILL_UNSTABLE:
-                return this.isNotifyUnstable();
-            case UNSTABLE:
-                return this.isNotifyUnstable();
-            case SUCCESS:
-                return this.isNotifySuccess();
-            case FIXED:
-                return this.isNotifySuccess() || this.isNotifyBackToNormal();
-            default:
-                return false;
-        }
+        return switch (trend) {
+            case ABORTED -> this.isNotifyAborted();
+            case NOT_BUILT -> this.isNotifyNotBuilt();
+            case FAILURE -> this.isNotifyFailure();
+            case STILL_FAILING -> this.isNotifyRepeatedFailure();
+            case NOW_UNSTABLE -> this.isNotifyUnstable();
+            case STILL_UNSTABLE -> this.isNotifyUnstable();
+            case UNSTABLE -> this.isNotifyUnstable();
+            case SUCCESS -> this.isNotifySuccess();
+            case FIXED -> this.isNotifySuccess() || this.isNotifyBackToNormal();
+            default -> false;
+        };
     }
 
     @Symbol("zoomNotifier")
